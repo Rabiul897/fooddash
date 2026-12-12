@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodDash | Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span>🍽</span> FoodDash</a>
+    <nav><a href="#restaurants">Menu</a><a href="#how-it-works">How it works</a><a href="#orders">My Orders</a>
+    </nav>
+    <div class="header-actions"><button class="login-button" id="loginButton">Login</button><button
+        class="user-button hidden" id="userButton"></button><button class="cart-button" id="cartButton"
+        aria-label="Open cart">🛒 <span id="cartCount">0</span></button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">FAST • FRESH • AT YOUR DOOR</p>
+        <h1>Good food makes<br><em>good moods.</em></h1>
+        <p class="hero-text">Discover delicious meals prepared in our kitchen.</p>
+        <a class="primary-button" href="#restaurants">View menu <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plate">🍜</div><span class="float tomato">🍅</span><span class="float leaf">🌿</span><span
+          class="float pepper">🌶️</span>
+      </div>
+    </section>
+
+    <section class="menu-section" id="restaurants">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PICK YOUR FAVOURITE</p>
+          <h2>Our menu</h2>
+        </div><button class="text-button" id="viewAll">View all →</button>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All</button><button class="filter"
+          data-category="Bengali">Bengali</button><button class="filter" data-category="Burger">Burger</button><button
+          class="filter" data-category="Pizza">Pizza</button><button class="filter" data-category="Asian">Asian</button>
+      </div>
+      <div class="restaurant-grid" id="restaurantGrid"></div>
+    </section>
+
+    <section class="feature" id="how-it-works">
+      <div class="feature-icon">🛵</div>
+      <div>
+        <p class="eyebrow">DELIVERY MADE SIMPLE</p>
+        <h2>From kitchen to your doorstep</h2>
+        <p>Choose a meal, place your order, and track it in real time. We make your hungry moments easier.</p>
+      </div>
+      <div class="steps"><span>01<br><small>Choose food</small></span><span>02<br><small>Place
+            order</small></span><span>03<br><small>Enjoy!</small></span></div>
+    </section>
+
+    <section class="menu-section" id="orders">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ORDER HISTORY</p>
+          <h2>Recent orders</h2>
+        </div>
+      </div>
+      <div class="orders-empty" id="ordersContent">No orders yet. Your placed orders will appear here.</div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2>Your order</h2><button class="icon-button" id="closeCart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-cart">Your cart is empty.<br>Pick something delicious!</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-contact">
+        <label>Phone<input id="checkoutPhone" type="tel" placeholder="01XXXXXXXXX (11 digits)"></label>
+        <label>Delivery address<textarea id="checkoutAddress" rows="2"
+            placeholder="Delivery location"></textarea></label>
+        <p class="checkout-hint">Suggested from your profile. Update if phone or address changed.</p>
+        <label>Payment method
+          <div class="payment-options">
+            <label><input type="radio" name="payment-method" value="COD" checked> Cash on delivery</label>
+            <label class="coming-soon"><input type="radio" name="payment-method" value="BKASH" disabled> bKash <span class="coming">(coming soon)</span></label>
+            <label class="coming-soon"><input type="radio" name="payment-method" value="NAGAD" disabled> Nagad <span class="coming">(coming soon)</span></label>
+          </div>
+        </label>
+      </div>
+      <div class="total"><span>Total</span><strong id="cartTotal">৳0</strong></div>
+      <button class="checkout-button" id="checkoutButton" disabled>Place order →</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <section class="login-modal" id="loginModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeLogin">×</button>
+    <div class="login-symbol">🍲</div>
+    <p class="eyebrow">WELCOME TO FOODDASH</p>
+    <h2>Sign in to order</h2>
+    <p class="login-description">Login is required to add food and place an order.</p>
+    <form id="loginForm"><label>Email<input id="email" type="email" placeholder="Enter your email"
+          required></label><label>Password<input id="password" type="password" placeholder="Enter your password"
+          required></label><button class="checkout-button" type="submit">Login →</button></form>
+    <p class="login-error" id="loginError"></p>
+    <p class="small">Don't have an account? <a href="#" id="showRegister">Create one</a></p>
+    <div class="demo-accounts"><strong>Demo accounts</strong><span>User: user@fooddash.com / user123</span><span>Admin:
+        sayif242-15-171@diu.edu.bd / andaparateam</span></div>
+  </section>
+  <section class="login-modal register-modal" id="registerModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeRegister">×</button>
+    <div class="login-symbol">🆕</div>
+    <p class="eyebrow">CREATE AN ACCOUNT</p>
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label>Full name<input id="regName" type="text" placeholder="Your full name" required></label>
+      <label>Email<input id="regEmail" type="email" placeholder="Enter your email" required></label>
+      <label>Phone<input id="regPhone" type="tel" placeholder="01XXXXXXXXX (11 digits)" required></label>
+      <label>Address<input id="regAddress" type="text" placeholder="Delivery address" required></label>
+      <label>Password<input id="regPassword" type="password" placeholder="Create a password" required></label>
+      <label>Confirm password<input id="regConfirm" type="password" placeholder="Confirm password" required></label>
+      <button class="checkout-button" type="submit">Create account →</button>
+    </form>
+    <p class="login-error" id="registerError"></p>
+  </section>
+
+  <!-- Profile edit modal -->
+  <section class="login-modal register-modal" id="profileModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeProfile">×</button>
+    <div class="login-symbol">👤</div>
+    <p class="eyebrow">YOUR PROFILE</p>
+    <h2>Edit profile</h2>
+    <form id="profileForm">
+      <label>Full name<input id="profName" type="text" placeholder="Your full name" required></label>
+      <label>Phone<input id="profPhone" type="tel" placeholder="01XXXXXXXXX (11 digits)" required></label>
+      <label>Address<input id="profAddress" type="text" placeholder="Delivery address" required></label>
+      <label>New password (leave blank to keep current)<input id="profPassword" type="password" placeholder="New password"></label>
+      <label>Confirm password<input id="profConfirm" type="password" placeholder="Confirm password"></label>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="checkout-button" type="submit">Save changes</button>
+        <button type="button" class="logout-button" id="logoutButtonProfile">Logout</button>
+      </div>
+    </form>
+    <p class="login-error" id="profileError"></p>
+  </section>
+  <section class="admin-modal" id="adminModal" role="dialog" aria-modal="true"><button class="modal-close"
+      id="closeAdmin">×</button>
+    <p class="eyebrow">ADMIN DASHBOARD</p>
+    <h2>Order overview</h2>
+    <div class="admin-stats">
+      <div><strong id="adminOrders">0</strong><span>Total orders</span></div>
+      <div><strong id="adminRevenue">৳0</strong><span>Demo revenue</span></div>
+    </div>
+    <div id="adminOrderList" class="admin-order-list"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button class="checkout-button" id="openAddItemButton">Add menu item</button>
+      <button class="checkout-button" id="openMenuManagerButton">Manage menu</button>
+      <button class="checkout-button" id="openEditProfileButton">Edit profile</button>
+    </div>
+    <button class="logout-button" id="logoutButton">Logout</button>
+  </section>
+  <section class="login-modal register-modal" id="addItemModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeAddItem">×</button>
+    <div class="login-symbol">🍜</div>
+    <p class="eyebrow">NEW MENU ITEM</p>
+    <h2>Add food to menu</h2>
+    <form id="addItemForm">
+      <label>Item name<input id="newItemName" type="text" placeholder="Enter item name" required></label>
+      <label>Description<textarea id="newItemDescription" rows="3" placeholder="Enter a short description" required></textarea></label>
+      <label>Price<input id="newItemPrice" type="number" min="1" step="0.01" placeholder="Enter price" required></label>
+      <label>Category<input id="newItemCategory" type="text" placeholder="Bengali, Pizza, Burger" required></label>
+      <label>Photo (choose existing)<select id="newItemPhoto"><option value="">Select a photo</option></select></label>
+      <label>Or upload new photo<input id="newItemUpload" type="file" accept="image/*"></label>
+      <label>Availability<select id="newItemAvailability"><option value="Y">Available</option><option value="N">Hidden</option></select></label>
+      <input type="hidden" id="editingItemId" value="">
+      <button class="checkout-button" type="submit">Save item →</button>
+    </form>
+    <p class="login-error" id="addItemError"></p>
+  </section>
+  <section class="login-modal register-modal" id="menuManagerModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeMenuManager">×</button>
+    <div class="login-symbol">📋</div>
+    <p class="eyebrow">MENU MANAGEMENT</p>
+    <h2>Manage food items</h2>
+    <div style="margin:16px 0; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <button class="checkout-button" id="addItemFromManagerButton">Add new item</button>
+      <button class="logout-button" id="closeMenuManagerAlt" type="button">Close</button>
+    </div>
+    <div id="menuManagerList" style="max-height:420px; overflow:auto;"></div>
+  </section>
+  <div class="toast" id="toast"></div>
+  <footer>© 2026 FoodDash · Database Management System Project</footer>
+  <script src="app.js"></script>
+</body>
+
+</html>

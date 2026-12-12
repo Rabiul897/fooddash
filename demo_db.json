@@ -1,0 +1,215 @@
+{
+  "nextUserId": 3,
+  "users": [
+    {
+      "userId": 1,
+      "fullName": "Demo User",
+      "email": "user@fooddash.com",
+      "passwordHash": "e606e38b0d8c19b24cf0ee3808183162ea7cd63ff7912dbb22b5e803286b4446",
+      "role": "CUSTOMER",
+      "phone": "01700000000",
+      "address": "Demo address"
+    },
+    {
+      "userId": 2,
+      "fullName": "Admin",
+      "email": "sayif242-15-171@diu.edu.bd",
+      "passwordHash": "13f7a7299be9c3574c8c68c201d41ef7156b649461cff2248c83fc551138301f",
+      "role": "ADMIN",
+      "phone": "01711111111",
+      "address": "Admin address"
+    },
+    {
+      "userId": 2,
+      "fullName": "lima",
+      "email": "lima@gmail.com",
+      "passwordHash": "7b87135caf77d285f28b676f70134fb5d0364f7991aec3daaffb5da9ef30fee1",
+      "role": "CUSTOMER",
+      "phone": "01234567891",
+      "address": "daputil",
+      "paymentMethod": "COD"
+    }
+  ],
+  "nextOrderId": 5,
+  "orders": [
+    {
+      "orderId": 2,
+      "customerId": 2,
+      "orderDate": "2026-12-05T17:13:45.708Z",
+      "status": "DELIVERED",
+      "totalAmount": 4000,
+      "deliveryAddress": "daputil",
+      "paymentMethod": "COD",
+      "items": [
+        {
+          "itemId": 2,
+          "itemName": "Margherita Pizza",
+          "quantity": 5,
+          "unitPrice": 500
+        },
+        {
+          "itemId": 1,
+          "itemName": "Burger Classic",
+          "quantity": 6,
+          "unitPrice": 250
+        }
+      ]
+    },
+    {
+      "orderId": 3,
+      "customerId": 1,
+      "orderDate": "2026-12-05T17:15:31.372Z",
+      "status": "DELIVERED",
+      "totalAmount": 1500,
+      "deliveryAddress": "Demo address",
+      "paymentMethod": "COD",
+      "items": [
+        {
+          "itemId": 1,
+          "itemName": "Burger Classic",
+          "quantity": 2,
+          "unitPrice": 250
+        },
+        {
+          "itemId": 2,
+          "itemName": "Margherita Pizza",
+          "quantity": 2,
+          "unitPrice": 500
+        }
+      ]
+    },
+    {
+      "orderId": 4,
+      "customerId": 2,
+      "orderDate": "2026-12-05T17:38:41.804Z",
+      "status": "DELIVERED",
+      "totalAmount": 4566,
+      "deliveryAddress": "daputil",
+      "paymentMethod": "COD",
+      "items": [
+        {
+          "itemId": 8,
+          "itemName": "Vat Vorta package",
+          "quantity": 1,
+          "unitPrice": 249
+        },
+        {
+          "itemId": 7,
+          "itemName": "peri peri chicken wings (6 pcs)",
+          "quantity": 2,
+          "unitPrice": 320
+        },
+        {
+          "itemId": 6,
+          "itemName": "deep dish pizza",
+          "quantity": 1,
+          "unitPrice": 1249
+        },
+        {
+          "itemId": 5,
+          "itemName": "ramen (spicy)",
+          "quantity": 1,
+          "unitPrice": 361
+        },
+        {
+          "itemId": 1,
+          "itemName": "double patty beef",
+          "quantity": 1,
+          "unitPrice": 650
+        },
+        {
+          "itemId": 2,
+          "itemName": "Margherita Pizza",
+          "quantity": 1,
+          "unitPrice": 500
+        },
+        {
+          "itemId": 3,
+          "itemName": "fish curry",
+          "quantity": 2,
+          "unitPrice": 199
+        },
+        {
+          "itemId": 4,
+          "itemName": "kacchi biriyani",
+          "quantity": 1,
+          "unitPrice": 519
+        }
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "itemId": 1,
+      "itemName": "double patty beef",
+      "description": "double patty with cream cheese and onion on top",
+      "price": 650,
+      "category": "Burger",
+      "image": "/photos/1796491220381-1785594275996-Screenshot_2026-08-01_193841.png",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 2,
+      "itemName": "Margherita Pizza",
+      "description": "Cheesy pizza",
+      "price": 500,
+      "category": "Pizza",
+      "image": "/photos/pizza.jpg",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 3,
+      "itemName": "fish curry",
+      "description": "bengali style pangus curry",
+      "price": 199,
+      "category": "Bengali",
+      "image": "/photos/1796491327594-fish_curry.jpg",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 4,
+      "itemName": "kacchi biriyani",
+      "description": "mutton kacchi",
+      "price": 519,
+      "category": "Bengali",
+      "image": "/photos/1796491466612-kacchi_biriyani.jpg",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 5,
+      "itemName": "ramen (spicy)",
+      "description": "hot and spicy chicken or beef ramen with mushroom and egg",
+      "price": 361,
+      "category": "Asian",
+      "image": "/photos/1796491674920-FP-Quick-30-minutes-chicken-ramen.jpg",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 6,
+      "itemName": "deep dish pizza",
+      "description": "This Deep Dish Pizza features a buttery homemade crust, thick tomato sauce, and a blend of melted ..",
+      "price": 1249,
+      "category": "Pizza",
+      "image": "/photos/1796491854152-deep-dish-pizza-recipe-6.jpg",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 7,
+      "itemName": "peri peri chicken wings (6 pcs)",
+      "description": "These delicious, zingy and spicy peri peri chicken wings",
+      "price": 320,
+      "category": "Asian",
+      "image": "/photos/1796492017418-Peri-Peri-Chicken-Wings-04.jpg",
+      "is_available": "Y"
+    },
+    {
+      "itemId": 8,
+      "itemName": "Vat Vorta package",
+      "description": "vat with shutki ,potato, egg and tomato vorta. chatni also included",
+      "price": 249,
+      "category": "Bengali",
+      "image": "/photos/1796492262654-Home-Cooked-Bengali-Meal-on-Terracotta-1024x1024.webp",
+      "is_available": "Y"
+    }
+  ]
+}
